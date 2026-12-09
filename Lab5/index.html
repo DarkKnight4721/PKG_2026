@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛР5 — Алгоритмы отсечения</title>
+<style>
+:root{--bg:#f3f6f9;--panel:#fff;--ink:#1b2733;--mute:#6b7a8a;--line:#d5dde5;--win:#1668d9;--src:#8795a5;--vis:#e0412f;--font:"Segoe UI",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#10171e;--panel:#18212a;--ink:#e3e9ef;--mute:#8a99a8;--line:#2a3743;--win:#58a2ff;--src:#7d8c9c;--vis:#ff6a55}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px/1.4 var(--font);color:var(--ink);background:var(--bg);display:flex}
+aside{width:340px;min-width:300px;background:var(--panel);border-right:1px solid var(--line);padding:14px;overflow-y:auto}
+main{flex:1;position:relative}canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+h1{font-size:17px;margin:0 0 2px}h2{font-size:13px;margin:16px 0 6px;color:var(--mute);font-weight:600}
+p.s{margin:0;color:var(--mute);font-size:12px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0;align-items:center}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:4px 8px}
+button{cursor:pointer}button:hover{border-color:var(--win)}button.on{background:var(--win);color:#fff;border-color:var(--win)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--win)}
+textarea{width:100%;height:96px;font:12px/1.3 ui-monospace,Consolas,monospace;resize:vertical}
+input[type=number]{width:84px}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{border-bottom:1px solid var(--line);padding:3px 4px;text-align:right}th:first-child,td:first-child{text-align:left}
+#hud{position:absolute;left:12px;top:10px;font-size:12px;color:var(--mute);background:var(--panel);padding:4px 8px;border:1px solid var(--line);border-radius:5px}
+.leg i{display:inline-block;width:12px;height:3px;margin-right:4px;vertical-align:middle}
+@media(max-width:760px){body{flex-direction:column}aside{width:100%;max-height:45%;border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Отсечение отрезков и многоугольников</h1>
+  <p class="s">Лабораторная работа 5, вариант 1 · ε = 10⁻⁷</p>
+  <p class="s leg"><i style="background:var(--win)"></i>окно <i style="background:var(--src)"></i>исходные <i style="background:var(--vis)"></i>видимые</p>
+
+  <h2>Режим</h2>
+  <div class="row"><button id="mSeg" class="on">Отрезки</button><button id="mPoly">Многоугольник</button><button id="mBig">Большие данные</button></div>
+
+  <div id="pSeg">
+    <h2>Отрезки (формат из задания)</h2>
+    <textarea id="tSeg" spellcheck="false"></textarea>
+    <div class="row"><button id="aSeg">Применить</button><button id="rnd">Случайные</button><input type="file" id="file" accept=".txt,.in"></div>
+    <div class="row"><select id="tests"><option value="">Тест-кейсы…</option></select></div>
+    <div class="row"><span>Рисовать:</span><select id="algo"><option value="cs">Сазерленд–Коэн</option><option value="lb">Лианг–Барски</option></select></div>
+    <table><tr><th>Алгоритм</th><th>умн.</th><th>дел.</th><th>видимых</th></tr><tbody id="stats"></tbody></table>
+  </div>
+
+  <div id="pPoly" hidden>
+    <h2>Вершины многоугольника (x y)</h2>
+    <textarea id="tPoly" spellcheck="false"></textarea>
+    <div class="row"><button id="aPoly">Применить</button><select id="ptests"><option value="">Примеры…</option></select></div>
+    <div class="row"><span>Алгоритм:</span><select id="palgo"><option value="wa">Уайлер–Атертон</option><option value="sh">Сазерленд–Ходжман (выпуклый)</option></select></div>
+    <p class="s">Двойной щелчок по полотну — добавить вершину; вершины перетаскиваются.</p>
+    <p class="s" id="pinfo"></p>
+  </div>
+
+  <div id="pBig" hidden>
+    <h2>База отрезков</h2>
+    <div class="row">N <input type="number" id="bn" value="500000" step="50000"> глубина <input type="number" id="bd" value="8" min="1" max="14" style="width:60px"></div>
+    <div class="row"><button id="build">Построить</button><button id="bench">Замеры для отчёта</button></div>
+    <p class="s" id="binfo">Постройте базу и двигайте окно мышью.</p>
+    <textarea id="bout" placeholder="CSV: N,depth,quadtree_ms,brute_ms" readonly></textarea>
+  </div>
+
+  <h2>Окно</h2>
+  <div class="row"><button id="fit">Вписать вид</button><span class="s">перетаскивайте окно и точки, колесо — масштаб, фон — сдвиг</span></div>
+</aside>
+<main><canvas id="cv"></canvas><div id="hud"></div></main>
+<script src="clip.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
