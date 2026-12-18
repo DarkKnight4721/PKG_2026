@@ -1,4 +1,5 @@
-[Открыть веб-приложение Шестой лабораторной (Шолтанюк)](https://dulcet-quokka-abb13f.netlify.app)
+[Открыть веб-приложение Шестой лабораторной (Шолтанюк)](https://tubular-pithivier-f11035.netlify.app)
+            
 [Открыть веб-приложение Шестой лабораторной (Василевский)](https://dulcet-quokka-abb13f.netlify.app)
 
 [Открыть веб-приложение Пятой лабораторной](https://dulcet-quokka-abb13f.netlify.app)
