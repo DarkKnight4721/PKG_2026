@@ -1,4 +1,4 @@
 [Открыть веб-приложение Третьей лабораторной](https://incredible-brioche-facee1.netlify.app)                                                                           
 [Открыть веб-приложение Второй лабораторной](https://DarkKnight4721.github.io/PKG_2026/Lab2/index.html)
               
-[Открыть веб-приложение Первой лабораторной](Lab1/index.html)
+[Открыть веб-приложение Первой лабораторной](Lab1/color-bench.html)
