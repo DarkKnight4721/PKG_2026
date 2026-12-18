@@ -1,3 +1,5 @@
+[Открыть веб-приложение Пятой лабораторной](https://dulcet-quokka-abb13f.netlify.app)
+
 [Открыть веб-приложение Четвертой лабораторной](https://teal-dasik-878f27.netlify.app/)
 
 [Открыть веб-приложение Третьей лабораторной](https://incredible-brioche-facee1.netlify.app)                                                                           
